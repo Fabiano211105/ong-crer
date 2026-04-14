@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comunidade Renascer Rio</title>
+<link rel="icon" type="image/png" href="imagens/logo-ong.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --blue-dark:  #0f2744;
+  --blue-mid:   #1a3f6f;
+  --blue-main:  #1565c0;
+  --blue-light: #e8f0fe;
+  --accent:     #1565c0;
+  --gray-50:    #f8f9fb;
+  --gray-100:   #f0f2f5;
+  --gray-200:   #e0e4eb;
+  --gray-400:   #9aa3b0;
+  --text:       #1e2434;
+  --text-muted: #5a6478;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --radius:    10px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  { font-family: var(--font); color: var(--text); background: #fff; overflow-x: hidden; }
+img   { display: block; max-width: 100%; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 300;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray-200);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%; height: 64px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon {
+  width: 44px; height: 44px; border-radius: 10px; background: transparent;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+}
+.nav-logo-icon img { width: 100%; height: 100%; object-fit: contain; }
+.nav-brand { font-size: 13px; font-weight: 700; color: var(--blue-mid); line-height: 1.25; }
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--accent); }
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.btn-login-nav {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px;
+  border: 1.5px solid var(--blue-main); color: var(--blue-main);
+  border-radius: var(--radius); font-size: 13px; font-weight: 600;
+  background: transparent; cursor: pointer; text-decoration: none;
+  transition: background .2s; font-family: var(--font);
+}
+.btn-login-nav:hover { background: var(--blue-light); }
+
+.btn-inscr-nav {
+  display: inline-block; padding: 8px 20px;
+  background: var(--blue-main); color: #fff; border: none;
+  border-radius: var(--radius); font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none; transition: background .2s; font-family: var(--font);
+}
+.btn-inscr-nav:hover { background: #1256a8; }
+
+/* Hambúrguer */
+.hamburger {
+  display: none; flex-direction: column; justify-content: center;
+  gap: 5px; cursor: pointer; padding: 6px; background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text); border-radius: 2px; transition: all .35s ease;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu mobile */
+.nav-mobile-menu {
+  display: none; flex-direction: column;
+  background: #fff; border-bottom: 1px solid var(--gray-200);
+  padding: 0 6%;
+  position: fixed; top: 64px; left: 0; right: 0; z-index: 299;
+  box-shadow: 0 8px 24px rgba(0,0,0,.1);
+  overflow: hidden; max-height: 0; transition: max-height .35s ease;
+}
+.nav-mobile-menu.open { display: flex; max-height: 520px; padding: 12px 6% 20px; }
+.nav-mobile-menu a {
+  font-size: 15px; color: var(--text); text-decoration: none;
+  padding: 12px 0; border-bottom: 1px solid var(--gray-100); font-weight: 500;
+}
+.mob-btns { display: flex; gap: 10px; padding-top: 14px; flex-wrap: wrap; }
+.mob-btns .btn-login-nav,
+.mob-btns .btn-inscr-nav { flex: 1; justify-content: center; text-align: center; min-width: 130px; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; min-height: 520px;
+  display: flex; align-items: center; overflow: hidden; background: var(--blue-dark);
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background-image: url('imagens/foto-1.jpg');
+  background-size: cover; background-position: center right;
+  opacity: .45; z-index: 0;
+}
+.hero-gradient {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, #0f2744 0%, #0f2744 30%, rgba(15,39,68,.82) 55%, rgba(15,39,68,.20) 100%);
+}
+.hero-content { position: relative; z-index: 2; padding: 80px 6%; max-width: 640px; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85); font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 20px;
+}
+.hero-content h1 { font-size: clamp(28px,4vw,46px); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 18px; }
+.hero-content p  { font-size: 16px; color: rgba(255,255,255,.75); line-height: 1.75; margin-bottom: 36px; max-width: 420px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-hero-primary {
+  padding: 12px 28px; background: var(--blue-main); color: #fff; border: none;
+  border-radius: var(--radius); font-size: 14px; font-weight: 700; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: background .2s; font-family: var(--font);
+}
+.btn-hero-primary:hover { background: #1256a8; }
+
+.btn-hero-white {
+  padding: 12px 28px; background: #fff; color: var(--blue-mid); border: none;
+  border-radius: var(--radius); font-size: 14px; font-weight: 700; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: background .2s; font-family: var(--font);
+}
+.btn-hero-white:hover { background: #e8f0fe; }
+
+/* ─── SECTIONS BASE ─── */
+section { padding: 80px 6%; }
+.sec-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+h2.sec-title { font-size: clamp(22px,3vw,32px); font-weight: 800; color: var(--text); margin-bottom: 12px; }
+.sec-sub { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-width: 500px; margin: 0 auto 48px; }
+
+/* ─── PROJETOS ─── */
+.projects { background: #fff; text-align: center; }
+.proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+
+.proj-card {
+  background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+  overflow: hidden; text-align: left; transition: transform .3s, box-shadow .3s;
+}
+.proj-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(15,39,68,.1); }
+.proj-card-img { height: 220px; background: var(--gray-100); overflow: hidden; }
+.proj-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.proj-card:hover .proj-card-img img { transform: scale(1.06); }
+
+.proj-card-body { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.proj-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px;
+  border: 1px solid var(--gray-200); border-radius: 100px;
+  font-size: 11px; font-weight: 700; color: var(--accent); width: fit-content; margin-bottom: 4px;
+}
+.proj-card-body h3 { font-size: 17px; font-weight: 800; color: var(--text); }
+.proj-card-body p  { font-size: 13px; color: var(--text-muted); line-height: 1.65; flex: 1; }
+
+.btn-saiba {
+  display: inline-block; margin-top: 14px; width: fit-content;
+  padding: 8px 20px; background: var(--blue-light); color: var(--accent);
+  border: none; border-radius: 8px; font-size: 13px; font-weight: 700;
+  cursor: pointer; text-decoration: none; transition: background .2s; font-family: var(--font);
+}
+.btn-saiba:hover { background: #d0e2fc; }
+
+/* ─── STATS ─── */
+.stats { background: var(--blue-mid); padding: 60px 6%; display: flex; justify-content: center; }
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; text-align: center; width: 100%; max-width: 900px; }
+.stat-num { font-size: clamp(30px,4.5vw,44px); font-weight: 800; color: #fff; margin-bottom: 6px; line-height: 1; }
+.stat-lbl { font-size: 13px; color: rgba(255,255,255,.65); font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
+
+/* ─── EAD ─── */
+.ead { background: var(--gray-50); padding: 80px 6%; }
+.ead-inner { display: flex; align-items: center; gap: 64px; }
+.ead-text { flex: 1.2; }
+.ead-text h2 { font-size: clamp(22px,3vw,32px); font-weight: 800; margin-bottom: 14px; }
+.ead-text h2 span { color: var(--accent); }
+.ead-text p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; }
+.ead-btns { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.ead-img { flex: 1; max-width: 460px; display: flex; justify-content: center; }
+.ead-img img { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 14px 28px rgba(21,101,192,.15)); }
+
+.btn-solid-blue {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px;
+  background: var(--blue-main); color: #fff; border: none; border-radius: var(--radius);
+  font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .2s; font-family: var(--font);
+}
+.btn-solid-blue:hover { background: #1256a8; transform: translateY(-2px); }
+
+/* ─── DOE ─── */
+.doe { background: var(--blue-dark); padding: 90px 6%; }
+.doe-inner { max-width: 780px; }
+.doe h2 { font-size: clamp(24px,3.5vw,36px); font-weight: 800; color: #fff; margin-bottom: 20px; line-height: 1.2; }
+.doe h2 span { color: #90c4ff; }
+.doe p { font-size: 15px; color: rgba(255,255,255,.72); line-height: 1.8; margin-bottom: 12px; }
+.doe-btns { margin-top: 28px; }
+
+/* ─── FOOTER ─── */
+footer { background: #0a1828; padding: 56px 6% 0; }
+
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.6fr;
+  gap: 48px; padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.footer-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.footer-logo-box {
+  width: 38px; height: 38px; border-radius: 9px; background: transparent;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+}
+.footer-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+.footer-brand-name { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; }
+.footer-desc { font-size: 13px; color: rgba(255,255,255,.42); line-height: 1.85; }
+
+.social-row { display: flex; gap: 8px; margin-top: 18px; }
+.s-ico {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .2s, background .2s; cursor: pointer; text-decoration: none;
+}
+.s-ico:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+
+footer h4 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.9); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 16px; }
+
+.footer-link { display: block; font-size: 13px; color: rgba(255,255,255,.42); text-decoration: none; line-height: 2; transition: color .2s; }
+.footer-link:hover { color: rgba(255,255,255,.85); }
+
+.contact-line { display: flex; gap: 9px; align-items: flex-start; margin-bottom: 11px; }
+.contact-line svg { width: 14px; height: 14px; margin-top: 3px; flex-shrink: 0; opacity: .4; }
+.contact-line p,
+.contact-line address { font-size: 13px; color: rgba(255,255,255,.42); font-style: normal; line-height: 1.7; }
+.contact-line a { font-size: 13px; color: rgba(255,255,255,.42); text-decoration: none; line-height: 1.7; transition: color .2s; }
+.contact-line a:hover { color: rgba(255,255,255,.8); }
+
+.footer-bottom {
+  padding: 22px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.footer-bottom span { font-size: 12px; color: rgba(255,255,255,.28); }
+.footer-bottom a { font-size: 12px; color: rgba(255,255,255,.38); text-decoration: none; transition: color .2s; }
+.footer-bottom a:hover { color: rgba(255,255,255,.75); }
+
+/* ─── PIX DOE ─── */
+.pix-section {
+  background: #fff;
+  padding: 90px 6%;
+  text-align: center;
+}
+.pix-section .sec-label { margin-bottom: 10px; }
+.pix-section h2 {
+  font-size: clamp(22px,3vw,32px); font-weight: 800;
+  color: var(--text); margin-bottom: 12px;
+}
+.pix-section h2 span { color: var(--accent); }
+.pix-section > p {
+  font-size: 15px; color: var(--text-muted); line-height: 1.7;
+  max-width: 480px; margin: 0 auto 40px;
+}
+
+.pix-box {
+  max-width: 440px; margin: 0 auto;
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 20px; padding: 36px 32px;
+}
+
+.pix-amount-label {
+  font-size: 12px; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1.2px;
+  display: block; margin-bottom: 8px; text-align: left;
+}
+
+.pix-input-row {
+  display: flex; align-items: center; gap: 0;
+  background: #fff; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 8px; transition: border-color .2s;
+}
+.pix-input-row:focus-within { border-color: var(--blue-main); }
+.pix-currency {
+  padding: 0 14px; font-size: 15px; font-weight: 700;
+  color: var(--text-muted); background: var(--gray-100);
+  border-right: 1.5px solid var(--gray-200); height: 48px;
+  display: flex; align-items: center;
+}
+.pix-input-row input {
+  flex: 1; border: none; outline: none; padding: 0 14px;
+  font-size: 22px; font-weight: 800; color: var(--text);
+  background: transparent; font-family: var(--font);
+  height: 48px; width: 0;
+}
+
+.pix-presets {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+}
+.pix-preset {
+  flex: 1; min-width: 70px;
+  padding: 7px 0; border: 1.5px solid var(--gray-200);
+  border-radius: 8px; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); background: #fff; cursor: pointer;
+  transition: all .2s; font-family: var(--font);
+}
+.pix-preset:hover, .pix-preset.active {
+  border-color: var(--blue-main); color: var(--blue-main);
+  background: var(--blue-light);
+}
+
+.btn-gerar-qr {
+  width: 100%; padding: 14px; background: var(--blue-main); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 15px;
+  font-weight: 700; cursor: pointer; font-family: var(--font);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background .2s, transform .2s;
+}
+.btn-gerar-qr:hover { background: #1256a8; transform: translateY(-2px); }
+.btn-gerar-qr:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+/* QR result */
+.pix-result {
+  margin-top: 28px; display: none; flex-direction: column; align-items: center; gap: 16px;
+}
+.pix-result.visible { display: flex; }
+
+.qr-wrapper {
+  position: relative; width: 200px; height: 200px;
+  border-radius: 16px; background: #fff;
+  border: 2px solid var(--gray-200);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.qr-wrapper canvas { border-radius: 12px; }
+
+/* Scan animation overlay */
+.qr-scan-line {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-main), transparent);
+  animation: scanLine 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scanLine {
+  0%   { top: 10px; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 190px; opacity: 0; }
+}
+
+/* Generating animation */
+.qr-generating {
+  position: absolute; inset: 0; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; z-index: 2;
+  border-radius: 14px;
+}
+.qr-generating-dots {
+  display: flex; gap: 6px;
+}
+.qr-generating-dots span {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--blue-main);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+.qr-generating-dots span:nth-child(2) { animation-delay: .2s; }
+.qr-generating-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes dotPulse {
+  0%,100% { opacity: .3; transform: scale(.8); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+.qr-generating p { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+.pix-amount-badge {
+  background: var(--blue-light); color: var(--accent);
+  padding: 6px 18px; border-radius: 100px; font-size: 14px; font-weight: 800;
+}
+
+/* Copy row */
+.pix-copy-row {
+  display: flex; align-items: center; gap: 0; width: 100%;
+  background: #fff; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius); overflow: hidden;
+}
+.pix-copy-code {
+  flex: 1; padding: 10px 12px; font-size: 11px;
+  color: var(--text-muted); font-family: monospace;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: transparent; border: none; outline: none; cursor: default;
+}
+.pix-copy-btn {
+  padding: 10px 14px; background: var(--blue-main); color: #fff;
+  border: none; cursor: pointer; font-size: 12px; font-weight: 700;
+  font-family: var(--font); display: flex; align-items: center; gap: 6px;
+  transition: background .2s; white-space: nowrap; flex-shrink: 0;
+}
+.pix-copy-btn:hover { background: #1256a8; }
+.pix-copy-btn.copied { background: #2e7d32; }
+
+.pix-result-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+@media (max-width: 520px) {
+  .pix-box { padding: 24px 18px; }
+  .pix-presets { gap: 6px; }
+}
+@media (max-width: 1100px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 1024px) {
+  .proj-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 900px) {
+  .ead-inner { flex-direction: column; gap: 36px; }
+  .ead-img { max-width: 100%; width: 100%; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 5%; }
+  .nav-links, .nav-right { display: none; }
+  .hamburger { display: flex; }
+
+  .hero { min-height: 100svh; flex-direction: column; align-items: stretch; }
+  .hero-photo { background-position: center center; opacity: .35; }
+  .hero-gradient { background: linear-gradient(180deg, rgba(15,39,68,.95) 0%, rgba(15,39,68,.80) 50%, rgba(15,39,68,.65) 100%); }
+  .hero-content { padding: 60px 5% 56px; max-width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-content p { max-width: 100%; }
+  .hero-tag { align-self: center; }
+  .hero-btns { justify-content: center; }
+
+  section { padding: 56px 5%; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .doe { padding: 64px 5%; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding-bottom: 36px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media (max-width: 520px) {
+  .hero-btns { flex-direction: column; }
+  .hero-btns a { width: 100%; text-align: center; justify-content: center; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid > div:last-child { grid-column: 1 / -1; }
+  .ead-btns { flex-direction: column; }
+  .ead-btns a { width: 100%; justify-content: center; }
+  .doe-btns a { width: 100%; justify-content: center; display: flex; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <img src="imagens/logo-ong.png" alt="Logo ONG CRER"/>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#">Início</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#ead">Estude EAD</a></li>
+    <li><a href="#doe">Espaços</a></li>
+    <li><a href="#doe-pix">Doe</a></li>
+    <li><a href="mailto:comunidaderenascerrio@gmail.com">Contato</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="" class="btn-login-nav">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="5.5" r="3" stroke="#1565c0" stroke-width="1.4"/>
+        <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5" stroke="#1565c0" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Faça login
+    </a>
+    <a href="" class="btn-inscr-nav">Inscreva-se</a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Abrir menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+    <a href="#">Início</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#ead">Estude EAD</a>
+    <a href="#doe">Espaços</a>
+    <a href="#doe-pix">Doe</a>
+    <a href="mailto:comunidaderenascerrio@gmail.com">Contato</a>
+  <div class="mob-btns">
+    <a href="#" class="btn-login-nav">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="5.5" r="3" stroke="#1565c0" stroke-width="1.4"/>
+        <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5" stroke="#1565c0" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Faça login
+    </a>
+    <a href="" class="btn-inscr-nav">Inscreva-se</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-photo" id="parallax-bg"></div>
+    <div class="hero-gradient"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">ONG CRER</span>
+    <h1>Capacitação para um futuro melhor</h1>
+    <p>ONG CRER tem como objetivo criar oportunidades através da educação, esporte, cultura e meio ambiente para quem mais precisa.</p>
+    <div class="hero-btns">
+      <a href="" class="btn-hero-primary">Faça Login</a>
+      <a href="" class="btn-hero-white">Inscreva-se Agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="projects" id="projetos">
+  <span class="sec-label">O que fazemos</span>
+  <h2 class="sec-title">Nossos Projetos</h2>
+  <p class="sec-sub">Conheça um pouco mais sobre os nossos projetos de educação, cultura, esporte e meio ambiente.</p>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-card-img">
+        <img src="imagens/projeto-cultura.jpg" alt="CRER na Cultura"/>
+      </div>
+      <div class="proj-card-body">
+        <span class="proj-badge">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1L1 4v6.5h3V8h3v2.5h3V4L5.5 1z" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/></svg>
+          Cultura
+        </span>
+        <h3>CRER na Cultura</h3>
+        <p>Visa fortalecer a identidade cultural e promover a integração social, oferecendo acesso gratuito a atividades culturais para a população mais carente.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-img">
+        <img src="imagens/projeto-esporte.jpg" alt="CRER no Esporte"/>
+      </div>
+      <div class="proj-card-body">
+        <span class="proj-badge">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4.5" stroke="#1565c0" stroke-width="1"/></svg>
+          Esporte
+        </span>
+        <h3>CRER no Esporte</h3>
+        <p>Visa promover inclusão social por meio do esporte, oferecendo oportunidades de desenvolvimento pessoal e coletivo para a população mais carente.</p>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-img">
+        <img src="imagens/projeto-ambiente.jpg" alt="CRER no Meio Ambiente"/>
+      </div>
+      <div class="proj-card-body">
+        <span class="proj-badge">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1C4 3 2 5 2 7a3.5 3.5 0 007 0c0-2-2-4-3.5-6z" stroke="#1565c0" stroke-width="1" stroke-linejoin="round"/></svg>
+          Meio Ambiente
+        </span>
+        <h3>CRER no Meio Ambiente</h3>
+        <p>Visa sensibilizar a comunidade a adotar práticas sustentáveis, promovendo o cuidado com o planeta e a qualidade de vida nas áreas mais vulneráveis.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div><div class="stat-num">6.500+</div><div class="stat-lbl">Alunos Formados</div></div>
+    <div><div class="stat-num">5</div><div class="stat-lbl">Anos de Experiência</div></div>
+    <div><div class="stat-num">98%</div><div class="stat-lbl">Satisfação dos Alunos</div></div>
+  </div>
+</section>
+
+<!-- EAD -->
+<section class="ead" id="ead">
+  <div class="ead-inner">
+    <div class="ead-text">
+      <span class="sec-label">Área de Compras</span>
+      <h2 class="sec-title">Estude a distância com <span>a ONG CRER</span></h2>
+      <p>A Comunidade Renascer Rio oferece cursos online e EAD em áreas técnicas, como Operador de Retroescavadeira, Manutenção de Celular, Instalação e Manutenção de Ar Condicionado Split e Montador de Drywall.</p>
+      <p>Com a flexibilidade das aulas a distância, os participantes podem aprender no seu próprio ritmo, de qualquer lugar, adquirindo conhecimentos valiosos para melhorar suas oportunidades profissionais.</p>
+      <div class="ead-btns">
+        <a href="#" target="_blank" rel="noopener" class="btn-solid-blue">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="2" width="11" height="10" rx="2" stroke="white" stroke-width="1.3"/><path d="M4 5.5h6M4 7.5h4" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Ver Cursos
+        </a>
+      </div>
+    </div>
+    <div class="ead-img">
+      <img src="imagens/estude-ead.png" alt="Cursos EAD ONG CRER"/>
+    </div>
+  </div>
+</section>
+
+<!-- DOE UM ESPAÇO -->
+<section class="doe">
+  <div class="doe-inner">
+    <span class="sec-label">Parceria</span>
+    <h2>Doe um Espaço.<br><span>Transforme Vidas.</span></h2>
+    <p>Você tem um espaço amplo que fica ocioso em alguns dias ou períodos? Esse espaço pode ser o cenário de novas histórias, oportunidades e transformações reais.</p>
+    <p>A ONG CRER é uma organização sem fins lucrativos dedicada a levar cursos, capacitação e conhecimento para pessoas que desejam aprender e crescer. Associando seu nome a uma causa social séria, você abre portas para sonhos.</p>
+    <div class="doe-btns">
+      <a href="" class="btn-solid-blue">Fazer Cadastro do Espaço</a>
+    </div>
+  </div>
+</section>
+
+<!-- DOE VIA PIX -->
+<section class="pix-section" id="doe-pix">
+  <span class="sec-label">Apoie a Causa</span>
+  <h2>Doe via <span>PIX</span> e transforme vidas</h2>
+  <p>Qualquer valor ajuda. Sua doação financia cursos, materiais e oportunidades reais para quem mais precisa.</p>
+
+  <div class="pix-box">
+    <span class="pix-amount-label">Escolha ou digite o valor da doação</span>
+
+    <div class="pix-input-row">
+      <span class="pix-currency">R$</span>
+      <input type="number" id="pixValue" placeholder="0,00" min="1" step="1"/>
+    </div>
+
+    <div class="pix-presets" style="margin-top:10px;">
+      <button class="pix-preset" data-value="10">R$ 10</button>
+      <button class="pix-preset" data-value="25">R$ 25</button>
+      <button class="pix-preset" data-value="50">R$ 50</button>
+      <button class="pix-preset" data-value="100">R$ 100</button>
+    </div>
+
+    <button class="btn-gerar-qr" id="btnGerar" onclick="gerarQR()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <rect x="1" y="1" width="5.5" height="5.5" rx="1" stroke="white" stroke-width="1.3"/>
+        <rect x="9.5" y="1" width="5.5" height="5.5" rx="1" stroke="white" stroke-width="1.3"/>
+        <rect x="1" y="9.5" width="5.5" height="5.5" rx="1" stroke="white" stroke-width="1.3"/>
+        <rect x="2.5" y="2.5" width="2.5" height="2.5" fill="white"/>
+        <rect x="11" y="2.5" width="2.5" height="2.5" fill="white"/>
+        <rect x="2.5" y="11" width="2.5" height="2.5" fill="white"/>
+        <path d="M9.5 9.5h2v2h-2zM11.5 11.5h2v2h-2zM9.5 13.5h2" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Gerar QR Code PIX
+    </button>
+
+    <div class="pix-result" id="pixResult">
+      <p class="pix-result-label">Escaneie o QR Code ou copie o código PIX</p>
+      <span class="pix-amount-badge" id="pixAmountBadge">R$ 0,00</span>
+
+      <div class="qr-wrapper" id="qrWrapper">
+        <div class="qr-generating" id="qrGenerating">
+          <div class="qr-generating-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <p>Gerando QR Code…</p>
+        </div>
+        <canvas id="qrCanvas"></canvas>
+        <div class="qr-scan-line" id="qrScanLine" style="display:none"></div>
+      </div>
+
+      <div class="pix-copy-row">
+        <input class="pix-copy-code" id="pixCodeDisplay" readonly value=""/>
+        <button class="pix-copy-btn" id="btnCopy" onclick="copiarPix()">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="white" stroke-width="1.2"/>
+            <path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          Copiar código
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-grid">
+
+    <div>
+      <div class="footer-brand-row">
+        <div class="footer-logo-box">
+          <img src="imagens/logo-ong-branco.png" alt="Logo ONG CRER"/>
+        </div>
+        <span class="footer-brand-name">Comunidade Renascer Rio</span>
+      </div>
+      <p class="footer-desc">Nosso objetivo é criar oportunidades através da educação, esporte, cultura e meio ambiente. Sonhos — o canal entre você e seu futuro!</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/ong.crer/" class="s-ico" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="3" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><circle cx="7" cy="7" r="2.3" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><circle cx="9.8" cy="4.2" r="0.6" fill="rgba(255,255,255,0.6)"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@ongcrer" class="s-ico" aria-label="YouTube" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3.5" width="11" height="7" rx="2" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><path d="M5.5 5.5L9 7L5.5 8.5V5.5Z" fill="rgba(255,255,255,0.6)"/></svg>
+        </a>
+        <a href="mailto:comunidaderenascerrio@gmail.com" class="s-ico" aria-label="E-mail">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="3.5" width="11" height="7" rx="1.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/><path d="M1.5 4.5l5.5 3.5 5.5-3.5" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Links Rápidos</h4>
+      <a class="footer-link" href="#">Início</a>
+      <a class="footer-link" href="#projetos">Projetos</a>
+      <a class="footer-link" href="#ead">Estude EAD</a>
+      <a class="footer-link" href="#doe">Espaços</a>
+      <a class="footer-link" href="mailto:comunidaderenascerrio@gmail.com">Contato</a>
+    </div>
+
+    <div>
+      <h4>Contato</h4>
+      <div class="contact-line">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M7 1C4.8 1 3 2.8 3 5c0 3.3 4 8.5 4 8.5S11 8.3 11 5c0-2.2-1.8-4-4-4z" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/><circle cx="7" cy="5" r="1.3" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/></svg>
+        <address>Rua Santa Cecília, 1100 – Bangu<br>Rio de Janeiro, RJ</address>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M2 3.5h10a1 1 0 011 1v5a1 1 0 01-1 1H2a1 1 0 01-1-1v-5a1 1 0 011-1z" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/><path d="M1 4L7 8l6-4" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/></svg>
+        <a href="mailto:comunidaderenascerrio@gmail.com">comunidaderenascerrio@gmail.com</a>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M2 3h4l1.5 2.5-2 1.5c.7 1.5 2 2.8 3.5 3.5l1.5-2L13 10v3C5 14 0 9 2 3z" stroke="rgba(255,255,255,0.4)" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        <a href="tel:+5521964420346">(21) 96442-0346</a>
+      </div>
+      <div class="contact-line">
+        <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/><path d="M7 4v3.5l2 1" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <p>Seg–Sex 9h–17h &nbsp;|&nbsp; Sáb 8h–12h</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Comunidade Renascer Rio. Todos os direitos reservados.</span>
+    <span>Desenvolvido por <a href="https://newcodestudio.com.br" target="_blank" rel="noopener">newcodestudio.com.br</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ── PIX ──
+// Chave PIX da ONG (CNPJ ou celular - ajuste conforme necessário)
+const PIX_CHAVE    = 'comunidaderenascerrio@gmail.com'; // chave pix (email)
+const PIX_NOME     = 'Comunidade Renascer Rio';
+const PIX_CIDADE   = 'Rio de Janeiro';
+const PIX_DESC     = 'Doacao ONG CRER';
+
+// Presets
+document.querySelectorAll('.pix-preset').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.pix-preset').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('pixValue').value = this.dataset.value;
+  });
+});
+document.getElementById('pixValue').addEventListener('input', function() {
+  document.querySelectorAll('.pix-preset').forEach(b => b.classList.remove('active'));
+});
+
+function gerarQR() {
+  var valorRaw = parseFloat(document.getElementById('pixValue').value);
+  if (!valorRaw || valorRaw < 1) {
+    alert('Por favor, insira um valor de pelo menos R$ 1,00.');
+    return;
+  }
+  var valor = valorRaw.toFixed(2);
+  var pixCode = gerarCodigoPix(PIX_CHAVE, PIX_NOME, PIX_CIDADE, PIX_DESC, valor);
+
+  // Show result with animation
+  var result = document.getElementById('pixResult');
+  result.classList.add('visible');
+  document.getElementById('pixAmountBadge').textContent = 'R$ ' + parseFloat(valor).toLocaleString('pt-BR', {minimumFractionDigits:2});
+  document.getElementById('pixCodeDisplay').value = pixCode;
+
+  // Show generating overlay
+  document.getElementById('qrGenerating').style.display = 'flex';
+  document.getElementById('qrScanLine').style.display = 'none';
+  var canvas = document.getElementById('qrCanvas');
+  canvas.style.opacity = '0';
+
+  // Clear old QR
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  setTimeout(function() {
+    // Generate QR using qrcode.js into a temp div
+    var tmp = document.createElement('div');
+    var qr = new QRCode(tmp, {
+      text: pixCode,
+      width: 180,
+      height: 180,
+      colorDark: '#0f2744',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    setTimeout(function() {
+      var img = tmp.querySelector('img') || tmp.querySelector('canvas');
+      var newCanvas = tmp.querySelector('canvas');
+      if (newCanvas) {
+        canvas.width  = newCanvas.width;
+        canvas.height = newCanvas.height;
+        var ctx2 = canvas.getContext('2d');
+        ctx2.drawImage(newCanvas, 0, 0);
+      } else if (img) {
+        var i = new Image();
+        i.onload = function() {
+          canvas.width = 180; canvas.height = 180;
+          canvas.getContext('2d').drawImage(i,0,0,180,180);
+        };
+        i.src = img.src;
+      }
+      // Hide generating, show QR
+      document.getElementById('qrGenerating').style.display = 'none';
+      canvas.style.opacity = '1';
+      canvas.style.transition = 'opacity .4s';
+      document.getElementById('qrScanLine').style.display = 'block';
+    }, 200);
+  }, 1400);
+
+  result.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function copiarPix() {
+  var code = document.getElementById('pixCodeDisplay').value;
+  if (!code) return;
+  navigator.clipboard.writeText(code).then(function() {
+    var btn = document.getElementById('btnCopy');
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 7l3 3 6-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Copiado!';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="4" y="4" width="8" height="8" rx="1.5" stroke="white" stroke-width="1.2"/><path d="M3 9H2a1 1 0 01-1-1V2a1 1 0 011-1h6a1 1 0 011 1v1" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg> Copiar código';
+    }, 2500);
+  });
+}
+
+// ── Gerador de payload PIX (BR Code) ──
+function pixField(id, value) {
+  var len = String(value.length).padStart(2,'0');
+  return id + len + value;
+}
+function gerarCodigoPix(chave, nome, cidade, desc, valor) {
+  var merchantInfo = pixField('00','br.gov.bcb.pix') + pixField('01', chave) + (desc ? pixField('02', desc.substring(0,25)) : '');
+  var addData = pixField('05','***');
+  var payload =
+    pixField('00','01') +
+    pixField('26', merchantInfo) +
+    pixField('52','0000') +
+    pixField('53','986') +
+    pixField('54', valor) +
+    pixField('58','BR') +
+    pixField('59', nome.substring(0,25)) +
+    pixField('60', cidade.substring(0,15)) +
+    pixField('62', addData) +
+    '6304';
+  var crc = calcCRC16(payload);
+  return payload + crc;
+}
+function calcCRC16(str) {
+  var crc = 0xFFFF;
+  for (var i=0; i<str.length; i++) {
+    crc ^= (str.charCodeAt(i) << 8);
+    for (var j=0; j<8; j++) {
+      if (crc & 0x8000) crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+      else crc = (crc << 1) & 0xFFFF;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4,'0');
+}
+
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const btn  = document.getElementById('hamburger');
+  const isOpen = menu.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+}
+
+
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('mobileMenu');
+  const btn  = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+  }
+});
+
+document.querySelectorAll('.nav-mobile-menu a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
